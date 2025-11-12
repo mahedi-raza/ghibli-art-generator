@@ -1,0 +1,84 @@
+/* src/components/ImageDisplay.css */
+.image-display-wrapper {
+  width: 100%;
+  min-height: 500px; /* Give it a fixed min height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--ghibli-cream);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  overflow: hidden; /* To contain the image */
+  transition: all 0.3s ease;
+}
+
+.placeholder-container,
+.error-container,
+.loading-container {
+  color: var(--ghibli-dark);
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 20px;
+}
+
+.error-container p {
+  color: #d9534f; /* A gentle red */
+  font-weight: 600;
+}
+
+.image-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.image-container img {
+  max-width: 100%;
+  max-height: 70vh; /* Don't let it get too tall */
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.download-button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ghibli-cream);
+  background-color: var(--ghibli-green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.download-button:hover {
+  background-color: #7a904a;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--ghibli-light-bg);
+  border-top-color: var(--ghibli-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

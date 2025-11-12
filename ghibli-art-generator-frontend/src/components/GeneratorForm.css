@@ -1,0 +1,135 @@
+/* src/components/GeneratorForm.css */
+.generator-form {
+  background: var(--ghibli-cream);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mode-switcher {
+  display: flex;
+  background-color: var(--ghibli-light-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.mode-switcher button {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  background-color: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ghibli-dark);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.mode-switcher button.active {
+  background-color: var(--ghibli-green);
+  color: var(--ghibli-cream);
+}
+
+.mode-switcher button:not(.active):hover {
+  background-color: #e0e6ec;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--ghibli-dark);
+}
+
+.form-group input[type="file"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input[type="file"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--ghibli-blue);
+  box-shadow: 0 0 0 3px rgba(123, 158, 188, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Style for file input button */
+.form-group input[type="file"]::file-selector-button {
+  background-color: var(--ghibli-blue);
+  color: var(--ghibli-cream);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+  background-color: #5f809f;
+}
+
+.image-preview {
+  margin-top: 15px;
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px dashed #ccc;
+}
+
+.image-preview img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.generate-button {
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ghibli-cream);
+  background-color: var(--ghibli-blue);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.generate-button:hover:not(:disabled) {
+  background-color: #5f809f;
+}
+
+.generate-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.generate-button:disabled {
+  background-color: #a0b4c7;
+  cursor: not-allowed;
+}

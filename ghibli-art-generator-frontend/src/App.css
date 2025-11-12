@@ -1,0 +1,60 @@
+/* src/App.css */
+.App {
+  text-align: center;
+}
+
+.App-header {
+  background-color: var(--ghibli-blue);
+  padding: 20px;
+  color: var(--ghibli-cream);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.App-main {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.generator-container {
+  flex: 1;
+  max-width: 500px;
+  /* Make it "stick" while scrolling past the image */
+  position: sticky; 
+  top: 40px; 
+}
+
+.display-container {
+  flex: 1.5; /* Give more space to the image */
+  max-width: 800px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 900px) {
+  .App-main {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .generator-container {
+    width: 100%;
+    max-width: 600px;
+    position: static; /* Remove sticky positioning on mobile */
+  }
+
+  .display-container {
+    width: 100%;
+    max-width: 600px;
+  }
+}
