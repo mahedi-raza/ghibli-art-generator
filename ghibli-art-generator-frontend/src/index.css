@@ -1,23 +1,33 @@
 /* src/index.css */
-:root {
-  --ghibli-blue: #7b9ebc;
-  --ghibli-green: #90a959;
-  --ghibli-cream: #fdfaf6;
-  --ghibli-dark: #4a4a4a;
-  --ghibli-light-bg: #f0f4f8;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--ghibli-light-bg);
-  color: var(--ghibli-dark);
 }
 
-* {
-  box-sizing: border-box;
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animation-delay-500 {
+  animation-delay: 0.5s;
 }

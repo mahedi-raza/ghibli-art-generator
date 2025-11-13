@@ -1,84 +1,280 @@
 /* src/components/ImageDisplay.css */
 .image-display-wrapper {
   width: 100%;
-  min-height: 500px; /* Give it a fixed min height */
+  min-height: 500px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background-color: var(--ghibli-cream);
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  padding: 20px;
-  overflow: hidden; /* To contain the image */
-  transition: all 0.3s ease;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, white 50%, #eef2ff 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.placeholder-container,
-.error-container,
-.loading-container {
-  color: var(--ghibli-dark);
-  font-size: 1.2rem;
-  text-align: center;
-  padding: 20px;
+/* Decorative Background Elements */
+.image-display-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16rem;
+  height: 16rem;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.3) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
 }
 
-.error-container p {
-  color: #d9534f; /* A gentle red */
-  font-weight: 600;
+.image-display-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 16rem;
+  height: 16rem;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
 }
 
-.image-container {
+.display-content {
+  position: relative;
+  z-index: 10;
   width: 100%;
+}
+
+/* Loading State */
+.loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  animation: fadeIn 0.5s ease;
+  justify-content: center;
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+.loading-spinner-wrapper {
+  position: relative;
 }
 
-.image-container img {
-  max-width: 100%;
-  max-height: 70vh; /* Don't let it get too tall */
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+.loading-spinner {
+  width: 5rem;
+  height: 5rem;
+  border: 4px solid #e0e7ff;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
 }
 
-.download-button {
-  padding: 12px 25px;
-  font-size: 1rem;
+.loading-spinner-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #6366f1;
+}
+
+.loading-text-container {
+  text-align: center;
+}
+
+.loading-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6366f1 0%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.5rem 0;
+}
+
+.loading-subtitle {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Error State */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.error-icon-wrapper {
+  width: 4rem;
+  height: 4rem;
+  background: #fee2e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-icon-wrapper span {
+  font-size: 2rem;
+}
+
+.error-text {
+  color: #dc2626;
   font-weight: 600;
-  color: var(--ghibli-cream);
-  background-color: var(--ghibli-green);
+  text-align: center;
+  margin: 0;
+}
+
+/* Placeholder State */
+.placeholder-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  animation: fadeIn 0.5s ease-out;}
+
+.placeholder-icon-wrapper {
+  width: 6rem;
+  height: 6rem;
+  background: linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%);
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(6deg);
+  transition: transform 0.3s ease;
+}
+
+.placeholder-icon-wrapper:hover {
+  transform: rotate(0deg);
+}
+
+.placeholder-icon-wrapper svg {
+  color: #6366f1;
+}
+
+.placeholder-text-container {
+  text-align: center;
+}
+
+.placeholder-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 0.5rem 0;
+}
+
+.placeholder-subtitle {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Image Container */
+.image-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.image-wrapper {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 4px solid white;
+  transition: transform 0.3s ease;
+}
+
+.image-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  background: white;
+  display: block;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-wrapper:hover .image-overlay {
+  opacity: 1;
+}
+
+/* Download Button */
+.download-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, #10b981 0%, #14b8a6 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
   border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  border-radius: 1rem;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
 }
 
 .download-button:hover {
-  background-color: #7a904a;
+  box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.4);
+  transform: scale(1.02);
 }
 
-/* Loading Spinner */
-.spinner {
-  width: 50px;
-  height: 50px;
-  border: 5px solid var(--ghibli-light-bg);
-  border-top-color: var(--ghibli-blue);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto 15px;
+.download-button:active {
+  transform: scale(0.98);
+}
+
+.download-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.download-button:hover .download-icon {
+  animation: bounce 1s ease infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
   }
 }

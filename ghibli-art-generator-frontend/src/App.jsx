@@ -10,22 +10,17 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // This function is called by the GeneratorForm
   const handleGenerate = async (formData) => {
     setIsLoading(true);
     setError(null);
-    setGeneratedImage(null); // Clear previous image
+    setGeneratedImage(null);
 
     try {
       let imageBlob;
 
       if (formData.mode === 'text') {
-        // ---- Text-to-Image Call ----
-        // The service matches your GenerateFromTextRequest DTO
         imageBlob = await generateFromText(formData.prompt, formData.style);
       } else {
-        // ---- Image-to-Image Call ----
-        // We build FormData to match your controller's @RequestParam
         const apiFormData = new FormData();
         apiFormData.append('image', formData.imageFile);
         apiFormData.append('prompt', formData.prompt);
@@ -34,19 +29,17 @@ function App() {
         imageBlob = await generateFromImage(apiFormData);
       }
       
-      // Convert the binary image data (blob) to a URL React can display
       const imageUrl = URL.createObjectURL(imageBlob);
       setGeneratedImage(imageUrl);
       
     } catch (err) {
       console.error(err);
-      setError('Failed to generate art. Is the backend running?');
+      setError('Failed to generate art. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Clean up the object URL when component unmounts
   React.useEffect(() => {
     return () => {
       if (generatedImage) {
@@ -58,19 +51,41 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>🎨 Ghibli Art Generator</h1>
-        <p>Create beautiful art in the style of Studio Ghibli</p>
-      </header>
-      <main className="App-main">
-        <div className="generator-container">
-          <GeneratorForm onGenerate={handleGenerate} isLoading={isLoading} />
+        <div className="header-content">
+          <div className="header-title-container">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            <h1>Ghibli Art Generator</h1>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <p>Transform your imagination into stunning Studio Ghibli-inspired artwork</p>
         </div>
-        <div className="display-container">
-          <ImageDisplay 
-            imageUrl={generatedImage} 
-            isLoading={isLoading} 
-            error={error} 
-          />
+      </header>
+      
+      <main className="App-main">
+        <div className="main-grid">
+          <div className="generator-container">
+            <div className="generator-card">
+              <div className="card-header">
+                <h2>Create Your Art</h2>
+                <p>Customize every detail of your masterpiece</p>
+              </div>
+              <GeneratorForm onGenerate={handleGenerate} isLoading={isLoading} />
+            </div>
+          </div>
+          
+          <div className="display-container">
+            <ImageDisplay 
+              imageUrl={generatedImage} 
+              isLoading={isLoading} 
+              error={error} 
+            />
+          </div>
         </div>
       </main>
     </div>
